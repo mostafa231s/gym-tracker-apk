@@ -40,6 +40,15 @@ jobs:
       - name: Sync web app
         run: npx cap sync android
 
+      - name: Generate app icon
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p resources
+            mv icon.png resources/icon.png
+            npm install -D @capacitor/assets
+            npx @capacitor/assets generate --android --iconBackgroundColor '#2e7cf6' --iconBackgroundColorDark '#2e7cf6'
+          fi
+
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
